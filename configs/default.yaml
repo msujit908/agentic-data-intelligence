@@ -1,0 +1,32 @@
+app:
+  name: "Agentic Data Intelligence"
+  version: "0.1.0"
+  environment: "development"
+  log_level: "INFO"
+
+database:
+  type: "sqlite"
+  path: "datasets/sample_sales.db"
+  max_query_rows: 500
+  query_timeout_seconds: 15
+
+agents:
+  max_sql_retries: 3
+  max_verification_retries: 2
+  require_human_approval_for_large_scans: true
+
+llm:
+  provider: "mock"
+  model_name: "Qwen/Qwen2.5-3B-Instruct"
+  temperature: 0.0
+  max_tokens: 1024
+  device: "auto"
+
+rag:
+  embedding_model: "sentence-transformers/all-MiniLM-L6-v2"
+  vector_store: "faiss"
+  chunk_size: 512
+  chunk_overlap: 64
+  top_k_retrieval: 8
+  rerank_top_k: 4
+  hybrid_alpha: 0.6
