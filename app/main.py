@@ -5,6 +5,7 @@ from typing import AsyncIterator
 
 from fastapi import Depends, FastAPI
 
+from api.routes.analytics import router as analytics_router
 from app.config import Settings, get_settings
 from app.dependencies import get_app_settings
 from app.logging_config import setup_logging
@@ -36,6 +37,7 @@ def create_app() -> FastAPI:
         description="Autonomous multi-agent analytics and Text-to-SQL platform.",
         lifespan=lifespan,
     )
+    application.include_router(analytics_router)
 
     @application.get("/api/v1/health", tags=["system"])
     def health_check(cfg: Settings = Depends(get_app_settings)) -> dict[str, str]:
